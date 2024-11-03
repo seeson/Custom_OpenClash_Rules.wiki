@@ -1,6 +1,7 @@
-# 前言
+# 前言  
+让你优雅的使用 OpenWrt 的 IPv6 功能。  
 ## 关于旁路由和二级路由  
-**不提供旁路由或者二级路由环境设置的方案**  
+**不提供旁路由或者二级路由环境的 IPv6 设置的方案**  
 我个人始终坚持认为如果一个主路由可以满足使用需求的情况下，用旁路由纯粹就是脱裤子放屁。  
 在宽带已经白菜价的今天，流控和多拨从来就不是家庭环境和类家庭环境下的刚需，99%的使用需求都可以用一个 OpenWrt 主路由来解决，增加旁路由纯粹就是给自己找麻烦。  
 软路由≠旁路由，我很反感网上那些一提软路由上来就是旁路由的教程，完全就是坑小白，**如无必要，勿增实体**。  
@@ -40,13 +41,18 @@
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-4.png)  
 接着设置 LAN 口的 IPv6 DHCP 服务，让局域网设备可以取得 IPv6 地址。  
 需要说明的是，IPv6 有两种获取 IP 的方式  
-1、SLAAC（无状态）：IP 由局域网设备自身完全随机生成。  
-2、DHCPv6（有状态）：IP 由 OpenWrt 统一管理。  
+1、SLAAC（无状态）：IPv6 地址后缀由局域网设备自身完全随机生成。  
+2、DHCPv6（有状态）：IPv6 地址后缀由 OpenWrt 统一管理。  
 图中为 DHCPv6 的设置，如果你需要启用 SLACC 功能，勾选 SLACC 即可。  
-如果你需要局域网设备的 IPv6 地址整齐划一以及设置固定 IP 便于管理，那么请不要勾选 SLACC，在 Dnsmasq 中的静态地址分配页面可以设置每一个设备分配的 IPv6 地址后缀。  
+SLACC 和 DHCPv6 可以同时开启，也可以开启其中之一。  
 
-****个人建议建议务必开启 SLACC 功能，因为 Android 系统以及大量的智能家居设备，均不支持 DHCPv6 ！！****
- 
+**务必启用 SLACC 功能，因为 Android 系统以及大量的智能家居设备，均不支持 DHCPv6。DHCPv6 功能根据个人需求选择是否开启即可**
+个人建议是启用 SLACC，关闭 DHCPv6。  
+
+注意：有些教程会推荐开启 eui64 功能，eui64 功能会依据设备的 MAC 地址来生成 IPv6 地址后缀  
+eui64 的优点是生成的 IPv6 地址相对固定不会变动，且不用像 DHCPv6 那样手动指定静态地址分配。缺点则是有泄露 MAC 地址的风险，因此不建议启用 eui64 功能。本方案不包含 eui64 的设置内容。  
+
+
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-5.png)  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-6.png)  
 如此设置之后，局域网内的设备将获取 OpenWrt 分配的 IPv6 地址（如果启用了 SLACC 则为随机生成的地址）以及 DNS 服务器地址，DNS 服务器地址通常为 OpenWrt 自身的局域网 IPv6 地址。  
