@@ -20,25 +20,25 @@
 
 ### 1. Dnsmasq 设置  
 关闭 Dnsmasq 的“过滤 IPv6 AAAA 记录”功能。如果不关闭此项，Dnsmasq 解析的地址中不会返回 IPv6 地址，也就无法访问 IPv6 网站。  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-7.png)  
+![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-7.png)  
 
 ### 2. WAN 口设置 IPv6 地址  
 不需要新建 WAN6，已有的 WAN6 接口要删除。  
 然后直接在 WAN 口的高级设置中，开启 IPv6 的选项，并勾选使用运行商通告的 DNS。  
 注意 IPv6 分配长度设为禁用。委托 IPv6 前缀勾选(不勾的话 lan 是没有 IPv6 地址的)。下面的 IPv6 首选项不要填，填了会获取不到地址的。  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-1.png)  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-2.png)  
+![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-1.png)  
+![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-2.png)  
 在 WAN 接口的 DHCP 中检查设置，确保 DHCP > IPv6 设置已经关闭  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-3.png)    
+![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-3.png)    
 保存并应用设置后，你的接口界面中应该会出现一个虚拟的 wan_6接口。注意此接口是无法编辑设置的。    
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan.png)   
+![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan.png)   
 注意红框中的 IPv6-PD 地址，获取到了这个地址才能进行下一步操作。   
 如果你没有 PD 地址，说明你的 PD 地址被上一级路由占用了，或者干脆你的运行商没给。  
 如果是前者，不适用本方案。如果是后者，直接打你光猫上的电话联系运维师傅（不要打 10000 号等电话，浪费时间），和运维师傅确认宽带是否能提供 IPv6-PD 地址，以及你的光猫桥接设置中是否选择了 IPv4&IPv6（有些师傅会只设置 IPv4）。   
 
 ### 3. LAN 口设置下发 IPv6 地址  
 完成 WAN 设置后，接着进行 LAN 设置。如果你没有二级路由的话，不要勾选“委托 IPv6 前缀”  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-4.png)  
+![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-4.png)  
 接着设置 LAN 口的 IPv6 DHCP 服务，让局域网设备可以取得 IPv6 地址。  
 需要说明的是，IPv6 有两种获取 IP 的方式  
 1、SLAAC（无状态）：IPv6 地址后缀由局域网设备自身完全随机生成。  
@@ -54,15 +54,15 @@ eui64 的优点是生成的 IPv6 地址相对固定不会变动，且不用像 D
 关于 eui64 可以参考这里的设置：https://github.com/immortalwrt/user-FAQ/blob/main/immortalwrt%20%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8C%87%E5%8C%97.md
 
 
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-5.png)  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-6.png)  
+![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-5.png)  
+![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-6.png)  
 如此设置之后，局域网内的设备将获取 OpenWrt 分配的 IPv6 地址（如果启用了 SLACC 则为随机生成的地址）以及 DNS 服务器地址，DNS 服务器地址通常为 OpenWrt 自身的局域网 IPv6 地址。  
 
 ### 4. 测试  
 访问 IPv6 测试网站来验证设置是否正确：  
 [https://testipv6.cn/](https://testipv6.cn/)  
 正常情况下，会取得全部通过的结果  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/ipv6test.png)  
+![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/ipv6test.png)  
 
 至此，OpenWrt 的 IPv6 功能设置完毕。  
 
