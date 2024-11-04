@@ -149,13 +149,6 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 所有设置按照图中进行即可  
 ![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/8.png)  
 
-### 规则设置  
-按照图中勾选，该功能有一定的副作用，具体见 [vernesong/OpenClash#3942](https://github.com/vernesong/OpenClash/issues/3942)  
-个人建议：有 BT、PT、P2P 下载的较强需求的开启，没有的则关闭  
-如果开启后仍然有相关流量走了代理，可以尝试将漏网之鱼策略组指定为直连，但是漏网之鱼策略组指定为直连会导致 DNS 泄露问题（仅仅是不能通过测试网站的测试，并非真正泄露），建议自行取舍。  
-开启后，日志中可能出现少量 MATCH 报错，无需担心，不影响日常使用。  
-![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)
-
 ### 开发者选项  
 此项设置来自恩山论坛相关教程贴  
 按照图中内容，找到 Hash Demo 下的对应代码，取消注释并修改 true 为 false  
@@ -199,7 +192,6 @@ https://raw.githubusercontent.com/seeson/Custom_OpenClash_Rules/main/cfg/Custom_
 
 ## 检验结果  
 下面检查以下你按照本方案实现的效果吧！  
-注意，Clash 面板中，“漏网之鱼”策略组不要选择直连！
 ### 检查 DNS 是否存在泄漏  
 访问 IPLEAK.NET 检查 DNS 是否存在泄漏  
 https://ipleak.net/  
