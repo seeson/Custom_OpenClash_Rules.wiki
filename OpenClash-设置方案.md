@@ -184,7 +184,7 @@ https://raw.githubusercontent.com/seeson/Custom_OpenClash_Rules/main/cfg/Custom_
 ### Dashboard 控制面板  
 在 OpenClash 的运行状态页面中，点击 Dashboard 控制面板按钮启动控制面板  
 ![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db1.png)  
-在控制面版中可以按照个人喜好以及机场节点的情况更改对应分流策略的节点  
+在控制面版中可以按照个人喜好以及机场节点的情况更改对应分流策略的节点，*注意将漏网之鱼设置为***直连**  
 本项目的订阅转换模板中包括的策略已经足以应对大部分的分流需求  
 ![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db2.png)
 
