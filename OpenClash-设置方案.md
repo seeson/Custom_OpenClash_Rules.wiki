@@ -240,7 +240,7 @@ https://raw.githubusercontent.com/seeson/Custom_OpenClash_Rules/main/cfg/Custom_
 * ### Dashboard 控制面板  
 在 OpenClash 的运行状态页面中，点击 Dashboard 控制面板按钮启动控制面板  
 ![](https://github.com/seeson/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db1.png)  
-在控制面版中可以按照个人喜好以及机场节点的情况更改对应分流策略的节点，*注意将漏网之鱼设置为***直连** 
+在控制面版中可以按照个人喜好以及机场节点的情况更改对应分流策略的节点，*注意将漏网之鱼设置为***直连**   
 本项目的订阅转换模板中包括的策略已经足以应对大部分的分流需求  
 **注意！考虑到流媒体用户大多需要简体中文资源，因此流媒体服务大多设置了默认为新加坡节点，如果你没有新加坡节点，记得自己手动切换为其他地区。  **
 **如果你是使用单一自建节点的用户，请在dashboard里将所有的策略组选择为你自建的节点！**  
